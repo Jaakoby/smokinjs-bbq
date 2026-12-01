@@ -5,7 +5,7 @@ media:
   output: img
 content:
 - name: site
-  label: Menu & Notice
+  label: Menu, Hours & Location
   type: file
   path: content/site.json
   format: json
@@ -21,6 +21,71 @@ content:
       label: Banner text
       type: string
       description: e.g. Sold out for today! / Closed Thanksgiving week / Catering a wedding, truck closed Wed
+  - name: info
+    label: Location, Hours & Contact
+    description: Change these when the truck moves or the hours change. The whole site (hours, "Open now" clock, map button, phone buttons) updates from here.
+    type: object
+    fields:
+    - name: street
+      label: Street address
+      type: string
+      description: e.g. 197 NW Oneil Hwy
+    - name: cityLine
+      label: City, state, ZIP
+      type: string
+      description: e.g. Redmond, OR 97756
+    - name: spot
+      label: Parked at (business name)
+      type: string
+      description: e.g. Cinder Butte Meat Company. Leave blank if not parked at a business.
+    - name: days
+      label: Days open (check each day the truck serves)
+      type: object
+      fields:
+      - { name: mon, label: Monday, type: boolean }
+      - { name: tue, label: Tuesday, type: boolean }
+      - { name: wed, label: Wednesday, type: boolean }
+      - { name: thu, label: Thursday, type: boolean }
+      - { name: fri, label: Friday, type: boolean }
+      - { name: sat, label: Saturday, type: boolean }
+      - { name: sun, label: Sunday, type: boolean }
+    - name: open
+      label: Opens at
+      type: string
+      description: e.g. 10 AM or 11:30 AM
+    - name: close
+      label: Closes at
+      type: string
+      description: e.g. 8 PM
+    - name: season
+      label: Season note
+      type: string
+      description: e.g. Year-round. Leave blank to hide.
+    - name: soldOut
+      label: Sell-out note on the main photo
+      type: string
+      description: e.g. Usually sold out by 4 PM. Leave blank to hide.
+    - name: phone
+      label: Phone
+      type: string
+      description: Write it like (541) 280-8851
+    - name: email
+      label: Email
+      type: string
+    - name: facebook
+      label: Facebook page link
+      type: string
+    - name: area
+      label: Catering area
+      type: string
+      description: e.g. Redmond, Bend, Madras, Prineville and Sunriver
+    - name: payment
+      label: Payment note
+      type: string
+      description: e.g. Tap to pay and Apple Pay accepted. Cash too!
+    - name: photo
+      label: Photo of the truck at its spot
+      type: image
   - name: meats
     label: Meats customers can pick on plates
     type: string

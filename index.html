@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Smokin J's BBQ | Redmond, Oregon</title>
-<meta name="description" content="Oak-smoked brisket and spare ribs on a hand-built offset smoker in Redmond, Oregon. Tuesday through Thursday, 10 AM to 8 PM at Cinder Butte Meat Company. Catering for 50 to 300 across Central Oregon.">
+<meta name="description" content="Oak-smoked brisket and spare ribs on a hand-built offset smoker in Redmond, Oregon. Catering for 50 to 300 across Central Oregon.">
 <meta property="og:title" content="Smokin J's BBQ | Redmond, Oregon">
-<meta property="og:description" content="Real smoke. Real BBQ. Real good. Oak-smoked brisket and ribs, Tue–Thu at 197 NW Oneil Hwy, Redmond.">
+<meta property="og:description" content="Real smoke. Real BBQ. Real good. Oak-smoked brisket and ribs on a hand-built offset in Central Oregon.">
 <meta property="og:image" content="https://jaakoby.github.io/smokinjs-bbq/img/brisket-sliced.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#14100d">
@@ -333,9 +333,9 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
   <canvas id="smoke" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
-      <div class="label">Redmond, Oregon · Est. 2023</div>
+      <div class="label"><span data-i="cityName">Redmond</span>, Oregon · Est. 2023</div>
       <h1><span>Real smoke.</span><span>Real BBQ.</span><span><em>Real good.</em></span></h1>
-      <p class="lede">Texas-style brisket and spare ribs, smoked over oak on a 330-gallon offset that Johnny built by hand. Tuesday through Thursday at Cinder Butte Meat Company.</p>
+      <p class="lede">Texas-style brisket and spare ribs, smoked over oak on a 330-gallon offset that Johnny built by hand. <span data-i="heroWhere">Tuesday through Thursday at Cinder Butte Meat Company.</span></p>
       <div class="ctas">
         <a class="btn fire" href="#menu">See the Menu</a>
         <a class="btn" href="#find">Get Directions</a>
@@ -343,25 +343,25 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
     </div>
     <div class="hero-photo" id="heroPhoto">
       <img src="img/brisket-sliced.jpg" alt="Sliced smoked brisket with a dark peppery bark and a pink smoke ring" width="1400" height="1258">
-      <div class="tag">Usually sold out by 4 PM</div>
+      <div class="tag" data-i="soldOut">Usually sold out by 4 PM</div>
     </div>
   </div>
 </header>
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>Oak only</span><span>Salt &amp; pepper</span><span>330-gallon offset</span><span>12–16 hour brisket</span><span>Tue – Thu · 10 AM – 8 PM</span><span>Follow your nose</span>
-    <span>Oak only</span><span>Salt &amp; pepper</span><span>330-gallon offset</span><span>12–16 hour brisket</span><span>Tue – Thu · 10 AM – 8 PM</span><span>Follow your nose</span>
+    <span>Oak only</span><span>Salt &amp; pepper</span><span>330-gallon offset</span><span>12–16 hour brisket</span><span data-i="hours">Tue – Thu · 10 AM – 8 PM</span><span>Follow your nose</span>
+    <span>Oak only</span><span>Salt &amp; pepper</span><span>330-gallon offset</span><span>12–16 hour brisket</span><span data-i="hours">Tue – Thu · 10 AM – 8 PM</span><span>Follow your nose</span>
   </div>
 </div>
 
 <div class="clock" aria-label="Hours and today's status">
   <div class="wrap">
-    <div class="status" id="status"><span class="dot"></span><div><b id="statusMain">Tue – Thu · 10 AM – 8 PM</b><small id="statusSub">197 NW Oneil Hwy, Redmond</small></div></div>
+    <div class="status" id="status"><span class="dot"></span><div><b id="statusMain">Tue – Thu · 10 AM – 8 PM</b><small id="statusSub" data-i="shortAddr">197 NW Oneil Hwy, Redmond</small></div></div>
     <div class="meter">
       <div class="meter-top"><span>A typical day on the pit</span><span id="meterNote">Come early</span></div>
       <div class="meter-bar"><span class="meter-now" id="meterNow" hidden></span></div>
-      <div class="meter-scale"><span>10 AM · Full pit</span><span>1 PM</span><span>3–4 PM · Selling out</span><span>8 PM</span></div>
+      <div class="meter-scale" id="meterScale"><span>10 AM · Full pit</span><span>1 PM</span><span>3–4 PM · Selling out</span><span>8 PM</span></div>
     </div>
     <div class="days" id="days">
       <div class="day">MON</div><div class="day on">TUE</div><div class="day on">WED</div><div class="day on">THU</div><div class="day">FRI</div><div class="day">SAT</div><div class="day">SUN</div>
@@ -481,12 +481,12 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
         <div><dt>Book ahead</dt><dd>30 days minimum</dd></div>
         <div><dt>Deposit</dt><dd>50% to hold your date</dd></div>
       </dl>
-      <p class="muted" style="margin:0 0 24px">Serving Redmond, Bend, Madras, Prineville and Sunriver.</p>
+      <p class="muted" style="margin:0 0 24px">Serving <span data-i="area">Redmond, Bend, Madras, Prineville and Sunriver</span>.</p>
       <div class="contact">
         <a class="btn fire" href="mailto:offsetstickburner@gmail.com?subject=Catering%20request&amp;body=Date%3A%0AHeadcount%3A%0ALocation%3A%0ATruck%20on%20site%2C%20pickup%2C%20or%20drop-off%3A%0A">Email for Catering</a>
         <a class="btn" href="tel:+15412808851">Call (541) 280-8851</a>
       </div>
-      <div class="callout">Or email <b>offsetstickburner@gmail.com</b> with your date, headcount and location.</div>
+      <div class="callout">Or email <b data-i="email">offsetstickburner@gmail.com</b> with your date, headcount and location.</div>
     </div>
   </div>
 </section>
@@ -496,16 +496,16 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
     <div class="reveal">
       <div class="label">Where to find us</div>
       <h2>Follow your nose.</h2>
-      <div class="addr">197 NW Oneil Hwy<br>Redmond, OR 97756</div>
-      <div class="addr-sub">At Cinder Butte Meat Company · Tue – Thu · 10 AM – 8 PM · Year-round</div>
+      <div class="addr"><span data-i="street">197 NW Oneil Hwy</span><br><span data-i="cityLine">Redmond, OR 97756</span></div>
+      <div class="addr-sub" data-i="addrSub">At Cinder Butte Meat Company · Tue – Thu · 10 AM – 8 PM · Year-round</div>
       <div class="ctas">
-        <a class="btn fire" href="https://www.google.com/maps/search/?api=1&amp;query=197+NW+Oneil+Hwy%2C+Redmond%2C+OR+97756" target="_blank" rel="noopener">Open in Maps</a>
+        <a class="btn fire" id="mapsLink" href="https://www.google.com/maps/search/?api=1&amp;query=197+NW+Oneil+Hwy%2C+Redmond%2C+OR+97756" target="_blank" rel="noopener">Open in Maps</a>
         <a class="btn" href="https://www.facebook.com/p/Smokin-Js-BBQ-61557063061645/" target="_blank" rel="noopener">Facebook</a>
       </div>
-      <div class="callout">Tap to pay and Apple Pay accepted.</div>
+      <div class="callout" data-i="payment">Tap to pay and Apple Pay accepted.</div>
       <div class="motto">Find the smoke.<br>You won't regret it.</div>
     </div>
-    <img class="reveal" src="img/cinder-butte.jpg" alt="The Smokin J's trailer parked beside the Cinder Butte Meat Company sign" loading="lazy" width="1400" height="1050">
+    <img class="reveal" id="findPhoto" src="img/cinder-butte.jpg" alt="The Smokin J's trailer parked beside the Cinder Butte Meat Company sign" loading="lazy" width="1400" height="1050">
   </div>
 </section>
 
@@ -513,7 +513,7 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
   <div class="wrap">
     <svg viewBox="0 0 300 110" role="img" aria-label="Smokin J's BBQ, est. 2023"><use href="#badge"/></svg>
     <div class="links">
-      <span>197 NW Oneil Hwy, Redmond, OR</span>
+      <span data-i="footAddr">197 NW Oneil Hwy, Redmond, OR</span>
       <a href="tel:+15412808851">(541) 280-8851</a>
       <a href="mailto:offsetstickburner@gmail.com">offsetstickburner@gmail.com</a>
       <a href="https://www.facebook.com/p/Smokin-Js-BBQ-61557063061645/" target="_blank" rel="noopener">Facebook</a>
@@ -554,6 +554,58 @@ document.documentElement.classList.add('js');
   const MEATS = DATA?.meats || [], SIDES = DATA?.sides || [];
   const MENU = { plates: DATA?.plates || empty, meats: DATA?.meatsMenu || empty, combos: DATA?.combos || empty };
   if (DATA?.notice?.show && DATA.notice.text) { $('#noticeText').textContent = DATA.notice.text; $('#notice').hidden = false; }
+
+  /* ---------- Business info (address, days, hours, contact): also in site.json ---------- */
+  const DAYK = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  const SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const DEF = { street: '197 NW Oneil Hwy', cityLine: 'Redmond, OR 97756', spot: 'Cinder Butte Meat Company',
+    days: { tue: true, wed: true, thu: true }, open: '10 AM', close: '8 PM', season: 'Year-round',
+    soldOut: 'Usually sold out by 4 PM', phone: '(541) 280-8851', email: 'offsetstickburner@gmail.com',
+    facebook: 'https://www.facebook.com/p/Smokin-Js-BBQ-61557063061645/', area: 'Redmond, Bend, Madras, Prineville and Sunriver',
+    payment: 'Tap to pay and Apple Pay accepted.', photo: 'img/cinder-butte.jpg' };
+  const I = { ...DEF, ...(DATA?.info || {}) };
+  for (const k of Object.keys(DEF)) if (I[k] == null || (typeof I[k] === 'string' && !I[k].trim() && !['spot', 'season', 'soldOut'].includes(k))) I[k] = DEF[k];
+  // "10 AM", "10:30am", "8 pm", "20:00" -> minutes after midnight (null if unreadable)
+  const toMin = t => { const m = String(t).trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(a|p)?\.?m?\.?$/); if (!m) return null;
+    let h = +m[1] % 12; if (m[3] === 'p' || (!m[3] && +m[1] >= 12)) h += 12; if (!m[3] && +m[1] === 24) h = 0; return h * 60 + (+(m[2] || 0)); };
+  const clock = n => { const h = Math.floor(n / 60) % 24, mm = n % 60; return (h % 12 || 12) + (mm ? ':' + String(mm).padStart(2, '0') : '') + (h < 12 ? ' AM' : ' PM'); };
+  const OPEN = toMin(I.open), CLOSE = toMin(I.close);
+  const ON = DAYK.map(k => !!I.days?.[k]);
+  // runs of open days: Tue–Thu, or Tue, Thu & Sat
+  const runs = []; ON.forEach((o, i) => { if (!o) return; const r = runs[runs.length - 1]; if (r && r[1] === i - 1) r[1] = i; else runs.push([i, i]); });
+  const dayText = (names, through, join) => runs.map(([a, b]) => a === b ? names[a] : names[a] + (b - a === 1 ? join : through) + names[b]).join(', ').replace(/, ([^,]*)$/, ' & $1');
+  const daysShort = runs.length ? dayText(SHORT, ' – ', ', ') : '';
+  const daysLong = runs.length ? dayText(LONG, ' through ', ' and ') : '';
+  const timeText = OPEN != null && CLOSE != null ? clock(OPEN) + ' – ' + clock(CLOSE) : (I.open + ' – ' + I.close);
+  const hours = [daysShort, timeText].filter(Boolean).join(' · ');
+  const cityName = I.cityLine.split(',')[0].trim();
+  const digits = I.phone.replace(/\D/g, '');
+  const INFO = { phone: I.phone, tel: digits.length === 10 ? '+1' + digits : '+' + digits };
+  const set = (k, v) => document.querySelectorAll(`[data-i="${k}"]`).forEach(el => { el.textContent = v; });
+  set('cityName', cityName);
+  set('heroWhere', (daysLong || 'Find us') + (I.spot ? ' at ' + I.spot : ' in ' + cityName) + '.');
+  set('soldOut', I.soldOut); document.querySelector('[data-i="soldOut"]').hidden = !I.soldOut.trim();
+  set('hours', hours);
+  set('shortAddr', I.street + ', ' + cityName);
+  set('street', I.street); set('cityLine', I.cityLine);
+  set('addrSub', [I.spot && 'At ' + I.spot, hours, I.season].filter(Boolean).join(' · '));
+  set('footAddr', I.street + ', ' + I.cityLine.replace(/\s+\d{5}(-\d{4})?\s*$/, ''));
+  set('area', I.area); set('email', I.email); set('payment', I.payment);
+  $('#mapsLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(I.street + ', ' + I.cityLine);
+  if (I.photo) $('#findPhoto').src = I.photo.replace(/^\/+/, '');
+  $('#findPhoto').alt = 'The Smokin J\'s trailer' + (I.spot ? ' at ' + I.spot : '');
+  document.querySelectorAll('a[href^="tel:"]').forEach(a => { a.href = 'tel:' + INFO.tel; a.textContent = a.textContent.replace(/\(\d{3}\) \d{3}-\d{4}/, I.phone); });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => { const q = a.getAttribute('href').split('?')[1]; a.href = 'mailto:' + I.email + (q ? '?' + q : ''); if (a.textContent.includes('@')) a.textContent = I.email; });
+  document.querySelectorAll('a[href*="facebook.com"]').forEach(a => { a.href = I.facebook; });
+  document.querySelectorAll('#days .day').forEach((el, i) => el.classList.toggle('on', ON[i]));
+  if (OPEN != null && CLOSE != null && CLOSE > OPEN) {
+    const at = f => OPEN + Math.round((CLOSE - OPEN) * f / 60) * 60;
+    const h1 = Math.floor((OPEN + (CLOSE - OPEN) * 0.55) / 60) * 60, h2 = h1 + 60;
+    const a1 = clock(h1), a2 = clock(h2);
+    const sell = a1.slice(-2) === a2.slice(-2) ? a1.slice(0, -3) + '–' + a2 : a1 + '–' + a2;
+    $('#meterScale').innerHTML = [clock(OPEN) + ' · Full pit', clock(at(0.3)), sell + ' · Selling out', clock(CLOSE)].map(t => `<span>${esc(t)}</span>`).join('');
+  }
   const byId = Object.fromEntries(Object.values(MENU).flatMap(s => s.items).map(i => [i.id, i]));
   const label = it => it.name + (it.unit ? ' (' + it.unit + ')' : '');
 
@@ -562,7 +614,7 @@ document.documentElement.classList.add('js');
   let tab = 'plates';
   function renderPanel() {
     const sec = MENU[tab];
-    if (!sec.items.length) { panel.innerHTML = `<p class="note">Menu didn't load. Call <a href="tel:+15412808851">(541) 280-8851</a> for today's board.</p>`; return; }
+    if (!sec.items.length) { panel.innerHTML = `<p class="note">Menu didn't load. Call <a href="tel:${esc(INFO.tel)}">${esc(INFO.phone)}</a> for today's board.</p>`; return; }
     panel.innerHTML = `<p class="note">${esc(sec.note)}</p><div class="items">` + sec.items.map(it => `
       <div class="item">
         ${it.img ? `<img class="thumb" src="${esc(it.img.replace(/^\/+/, ''))}" alt="" loading="lazy">` : `<span class="thumb blank">✦</span>`}
@@ -750,7 +802,7 @@ document.documentElement.classList.add('js');
     const d = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(parts.weekday);
     const mins = (parseInt(parts.hour, 10) % 24) * 60 + parseInt(parts.minute, 10);
     document.querySelectorAll('#days .day').forEach((el, i) => el.classList.toggle('today', i === d));
-    const serving = d >= 1 && d <= 3, open = 600, close = 1200;
+    const serving = d >= 0 && ON[d], open = OPEN ?? 600, close = (CLOSE != null && CLOSE > open) ? CLOSE : 1200;
     const fmt = m => (m >= 60 ? Math.floor(m / 60) + 'h ' : '') + (m % 60) + 'm';
     const st = $('#status'), main = $('#statusMain'), sub = $('#statusSub'), now = $('#meterNow'), note = $('#meterNote');
     st.classList.remove('open');
@@ -761,14 +813,17 @@ document.documentElement.classList.add('js');
       sub.textContent = 'Closes in ' + fmt(close - mins) + ', or when the meat runs out';
       now.hidden = false;
       now.style.left = ((mins - open) / (close - open) * 100) + '%';
-      note.textContent = mins < 780 ? 'Good time to come' : mins < 900 ? 'Selling fast · call ahead' : "Call to check what's left";
+      const f = (mins - open) / (close - open);
+      note.textContent = f < 0.3 ? 'Good time to come' : f < 0.5 ? 'Selling fast · call ahead' : "Call to check what's left";
     } else if (serving && mins < open) {
-      main.textContent = 'Opens today at 10 AM';
+      main.textContent = 'Opens today at ' + clock(open);
       sub.textContent = 'In ' + fmt(open - mins) + ". The brisket's already on.";
       note.textContent = 'Come early';
     } else {
-      main.textContent = 'Closed · back ' + (d >= 0 && d <= 2 ? 'tomorrow' : 'Tuesday');
-      sub.textContent = 'Tue – Thu · 10 AM – 8 PM';
+      let nx = -1; for (let k = 1; k <= 7 && d >= 0; k++) if (ON[(d + k) % 7]) { nx = k; break; }
+      if (serving && mins >= close && nx === -1) nx = 7;
+      main.textContent = nx === -1 ? 'Closed' : 'Closed · back ' + (nx === 1 ? 'tomorrow' : nx === 7 ? 'next ' + SHORT[d] : LONG[(d + nx) % 7]);
+      sub.textContent = hours;
       note.textContent = 'Come early';
     }
   }
