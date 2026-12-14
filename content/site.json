@@ -27,6 +27,58 @@
     "payment": "Cash, Tap to pay and Apple Pay accepted.",
     "photo": "img/IMG_0795.jpeg"
   },
+  "photos": {
+    "hero": {
+      "img": "img/brisket-sliced.jpg",
+      "alt": "Sliced smoked brisket with a dark peppery bark and a pink smoke ring"
+    },
+    "gallery": [
+      {
+        "img": "img/bark.jpg",
+        "alt": "A whole brisket with a jet-black bark"
+      },
+      {
+        "img": "img/ribs-glazed.jpg",
+        "alt": "A glazed rack of spare ribs on foil"
+      },
+      {
+        "img": "img/brisket-truck.jpg",
+        "alt": "Two thick brisket slices held up in front of the Smokin J's trailer"
+      },
+      {
+        "img": "img/brisket-slice.jpg",
+        "alt": "A thick brisket slice held up to show the smoke ring"
+      },
+      {
+        "img": "img/sandwich.jpg",
+        "alt": "A sandwich piled with smoked meat, sauce and coleslaw"
+      },
+      {
+        "img": "img/turkey.jpg",
+        "alt": "Smoked turkey breast sliced thin on a cutting board"
+      }
+    ],
+    "story": {
+      "img": "img/johnny.jpg",
+      "alt": "Johnny Barry, owner of Smokin J's BBQ, holding up brisket in front of the Smokin J's banner"
+    },
+    "pitBig": {
+      "img": "img/brisket-smoker.jpg",
+      "alt": "Brisket with a dark bark resting on the smoker grate"
+    },
+    "pitTop": {
+      "img": "img/offset-smoker.jpg",
+      "alt": "The hand-built offset smoker under a blue Central Oregon sky"
+    },
+    "pitBottom": {
+      "img": "img/loaded-pit.jpg",
+      "alt": "Ribs and other cuts across the grate of the open smoker"
+    },
+    "catering": {
+      "img": "img/chopped.jpg",
+      "alt": "A full hotel pan of chopped smoked beef ready for a catered event"
+    }
+  },
   "meats": [
     "Brisket",
     "Pulled Pork",
@@ -177,7 +229,7 @@
         "name": "Big Piggy",
         "price": 85,
         "desc": "½ lb brisket, ½ lb turkey, ½ rack, ½ lb pulled pork, 4 sides. Feeds 3–5.",
-        "img": "img/bark.jpg",
+        "img": "img/big-piggy.jpg",
         "meats": 0,
         "sides": 4,
         "pickSide": false,

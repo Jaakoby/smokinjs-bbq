@@ -86,6 +86,64 @@ content:
     - name: photo
       label: Photo of the truck at its spot
       type: image
+  - name: photos
+    label: Website Photos
+    description: Swap any photo on the site. Click the photo, upload a new one, Save. Phone photos are fine. Menu item photos are under each item in the tabs below; the truck-at-its-spot photo is under Location, Hours & Contact.
+    type: object
+    fields:
+    - name: hero
+      label: Big photo at the top
+      description: The first thing people see. A close-up of meat looks best.
+      type: object
+      fields:
+      - { name: img, label: Photo, type: image }
+      - { name: alt, label: What's in the photo (short sentence), type: string, description: Read aloud to blind visitors and used by Google. e.g. Sliced brisket with a pink smoke ring }
+    - name: gallery
+      label: Photo strip under the menu
+      description: The row of square photos. 6 looks best (3 per row on phones). Add, remove or drag to reorder.
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{alt}'
+      fields:
+      - { name: img, label: Photo, type: image }
+      - { name: alt, label: What's in the photo (short sentence), type: string, description: Read aloud to blind visitors and used by Google. }
+    - name: story
+      label: Meet Johnny photo
+      description: Next to the Our Story section.
+      type: object
+      fields:
+      - { name: img, label: Photo, type: image }
+      - { name: alt, label: What's in the photo (short sentence), type: string, description: Read aloud to blind visitors and used by Google. e.g. Sliced brisket with a pink smoke ring }
+    - name: pitBig
+      label: Pit section, tall photo
+      description: The big one on the left in the smoker section. Tall/portrait photos fit best.
+      type: object
+      fields:
+      - { name: img, label: Photo, type: image }
+      - { name: alt, label: What's in the photo (short sentence), type: string, description: Read aloud to blind visitors and used by Google. e.g. Sliced brisket with a pink smoke ring }
+    - name: pitTop
+      label: Pit section, top-right photo
+      description: Wide/landscape photos fit best.
+      type: object
+      fields:
+      - { name: img, label: Photo, type: image }
+      - { name: alt, label: What's in the photo (short sentence), type: string, description: Read aloud to blind visitors and used by Google. e.g. Sliced brisket with a pink smoke ring }
+    - name: pitBottom
+      label: Pit section, bottom-right photo
+      description: Wide/landscape photos fit best.
+      type: object
+      fields:
+      - { name: img, label: Photo, type: image }
+      - { name: alt, label: What's in the photo (short sentence), type: string, description: Read aloud to blind visitors and used by Google. e.g. Sliced brisket with a pink smoke ring }
+    - name: catering
+      label: Catering photo
+      description: Next to the catering section. Tall/portrait photos fit best.
+      type: object
+      fields:
+      - { name: img, label: Photo, type: image }
+      - { name: alt, label: What's in the photo (short sentence), type: string, description: Read aloud to blind visitors and used by Google. e.g. Sliced brisket with a pink smoke ring }
   - name: meats
     label: Meats customers can pick on plates
     type: string

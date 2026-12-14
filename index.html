@@ -208,7 +208,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .copied { color: var(--ember); font-size: 14px; min-height: 1.3em; }
 
 /* Gallery strip */
-.strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding-block: 6px; }
+.strip { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 6px; padding-block: 6px; }
 .strip button { padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
 .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .5s, filter .5s; filter: saturate(.85); }
 .strip button:hover img { transform: scale(1.08); filter: saturate(1.1); }
@@ -342,7 +342,7 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
       </div>
     </div>
     <div class="hero-photo" id="heroPhoto">
-      <img src="img/brisket-sliced.jpg" alt="Sliced smoked brisket with a dark peppery bark and a pink smoke ring" width="1400" height="1258">
+      <img id="heroImg" src="img/brisket-sliced.jpg" alt="Sliced smoked brisket with a dark peppery bark and a pink smoke ring" width="1400" height="1258">
       <div class="tag" data-i="soldOut">Usually sold out by 4 PM</div>
     </div>
   </div>
@@ -420,7 +420,7 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
   </div>
 </section>
 
-<div class="strip" aria-label="Photo gallery">
+<div class="strip" id="strip" aria-label="Photo gallery">
   <button type="button" data-lb="img/bark.jpg"><img src="img/bark.jpg" alt="A whole brisket with a jet-black bark" loading="lazy"></button>
   <button type="button" data-lb="img/ribs-glazed.jpg"><img src="img/ribs-glazed.jpg" alt="A glazed rack of spare ribs on foil" loading="lazy"></button>
   <button type="button" data-lb="img/brisket-truck.jpg"><img src="img/brisket-truck.jpg" alt="Two thick brisket slices held up in front of the Smokin J's trailer" loading="lazy"></button>
@@ -431,7 +431,7 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
 
 <section class="story" id="story">
   <div class="wrap">
-    <figure class="reveal"><img src="img/johnny.jpg" alt="Johnny Barry, owner of Smokin J's BBQ, holding up brisket in front of the Smokin J's banner" loading="lazy" width="928" height="708"></figure>
+    <figure class="reveal"><img id="storyImg" src="img/johnny.jpg" alt="Johnny Barry, owner of Smokin J's BBQ, holding up brisket in front of the Smokin J's banner" loading="lazy" width="928" height="708"></figure>
     <div class="reveal">
       <div class="label">Our story</div>
       <h2>Meet Johnny.</h2>
@@ -455,7 +455,7 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
         <div class="fact"><b>12–16 hrs</b><span>Brisket cook</span></div>
       </div>
     </div>
-    <div class="pit-photos reveal">
+    <div class="pit-photos reveal" id="pitPhotos">
       <button type="button" data-lb="img/brisket-smoker.jpg"><img src="img/brisket-smoker.jpg" alt="Brisket with a dark bark resting on the smoker grate" loading="lazy" width="1050" height="1400"></button>
       <button type="button" data-lb="img/offset-smoker.jpg"><img src="img/offset-smoker.jpg" alt="The hand-built offset smoker under a blue Central Oregon sky" loading="lazy" width="1400" height="1050"></button>
       <button type="button" data-lb="img/loaded-pit.jpg"><img src="img/loaded-pit.jpg" alt="Ribs and other cuts across the grate of the open smoker" loading="lazy" width="1400" height="1050"></button>
@@ -465,7 +465,7 @@ dialog::backdrop { background: rgba(8,6,5,.75); backdrop-filter: blur(3px); }
 
 <section class="cater" id="catering">
   <div class="wrap">
-    <img class="reveal" src="img/chopped.jpg" alt="A full hotel pan of chopped smoked beef ready for a catered event" loading="lazy" width="1050" height="1400">
+    <img class="reveal" id="caterImg" src="img/chopped.jpg" alt="A full hotel pan of chopped smoked beef ready for a catered event" loading="lazy" width="1050" height="1400">
     <div class="reveal">
       <div class="label">Weddings · Events · Work lunches</div>
       <h2>Too hot to cook? Take the night off.</h2>
@@ -828,6 +828,25 @@ document.documentElement.classList.add('js');
     }
   }
   tick(); setInterval(tick, 30000);
+
+  /* ---------- Site photos: also in site.json (Pages CMS "Website Photos") ---------- */
+  const PH = DATA?.photos || {};
+  const src = v => String(v || '').trim().replace(/^\/+/, '');
+  const putPic = (img, p) => {
+    if (!img || !src(p?.img)) return;
+    img.src = src(p.img); if (p.alt) img.alt = p.alt;
+    const b = img.closest('[data-lb]'); if (b) b.dataset.lb = src(p.img);
+  };
+  putPic($('#heroImg'), PH.hero);
+  putPic($('#storyImg'), PH.story);
+  putPic($('#caterImg'), PH.catering);
+  const pitImgs = document.querySelectorAll('#pitPhotos img');
+  [PH.pitBig, PH.pitTop, PH.pitBottom].forEach((p, i) => putPic(pitImgs[i], p));
+  const gal = (PH.gallery || []).filter(p => src(p?.img));
+  if (gal.length) {
+    $('#strip').innerHTML = gal.map(p => `<button type="button" data-lb="${esc(src(p.img))}"><img src="${esc(src(p.img))}" alt="${esc(p.alt || 'Smokin J\'s BBQ')}" loading="lazy"></button>`).join('');
+    $('#strip').style.setProperty('--n', Math.min(gal.length, 8));
+  }
 
   /* ---------- Lightbox ---------- */
   const shots = [...document.querySelectorAll('[data-lb]')];
